@@ -3,7 +3,7 @@ export class Ship {
         this.length = length;
         this.hits = 0
     }
-    hits() {
+    hit() {
         if (this.hits < this.length) {
             this.hits++;
         }
