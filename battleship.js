@@ -36,3 +36,9 @@ export class Gameboard {
         return this.ships.every(entry => entry.ship.isSunk());
     }
 }
+export class Player {
+    constructor(type = 'human') {
+        this.type = type;
+        this.gameBoard = new Gameboard();
+    }
+}
