@@ -1,4 +1,4 @@
-import { Ship, Gameboard } from "./battleship";
+import { Ship, Gameboard, Player } from "./battleship";
 describe('Ship', ()=> {
     test('Create a ship with a given length', () => {
         const ship = new Ship(3);
@@ -50,4 +50,23 @@ describe('Gameboard', () => {
         expect(board.missedAttacks).toContainEqual([9, 9]);
     });
 
+})
+describe('Player', () => {
+    test('player has a gameboard', () => {
+        const player = new Player();
+        expect(player.gameBoard).toBeDefined();
+    })
+    test('player is a human by default', () => {
+        const player = new Player();
+        expect(player.type).toBe('human');
+    })
+    test('create computer player', () => {
+        const computer = new Player('computer');
+        expect(computer.type).toBe('computer')
+    })
+    test('each player has thier own gameboard', () => {
+        const player1 = new Player();
+        const player2 = new Player();
+        expect(player1.gameBoard).not.toBe(player2.gameBoard);
+    })
 })
