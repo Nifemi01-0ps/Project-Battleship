@@ -17,5 +17,5 @@ export function createGame() {
         player,
         computer,
         playTurn,
-    }
+    };
 }
