@@ -18,9 +18,27 @@ export class Gameboard {
         this.missedAttacks = [];
     }
     placeShip(ship, cord) {
+        for (const [x, y] of cord) {
+            for(const entry of this.ships) {
+                for(const [sx, sy] of entry.cord) {
+                    if (sx === x && sy === y) {
+                        throw new Error("Ships cannot overlap");
+                        
+                    }
+                }
+            }
+        
+        }
         this.ships.push({ ship, cord });
     }
     receiveAttack(x, y) {
+        const alreadyHit = this.ships.some(entry => 
+            entry.hits?.some(([hx, hy]) => hx === x && hy === y)
+        );
+        const alreadyMissed = this.missedAttacks.some(([mx, my]) => mx === x && my === y);
+        if (alreadyHit || alreadyMissed) {
+            return null;
+        }
         for (const entry of this.ships) {
             for (const [sx, sy] of entry.cord) {
                 if (sx === x && sy === y) {
