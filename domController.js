@@ -11,24 +11,20 @@ export function renderBoard(container) {
     }
 }
 export function updateBoard(board, container, { showShips = false } = {}) {
-    const cell = container.children;  
+    const cells = container.children;  
     for (const cell of cells) {
         const x = Number(cell.dataset.x);
         const y = Number(cell.dataset.y);
         cell.classList.remove('hit', 'miss', 'ship');
-       if (
-      board.missedAttacks.some(
-        ([mx, my]) => mx === x && my === y
-      )
-    ) {
-      cell.classList.add("miss");
-      continue;
+    if (board.missedAttacks.some(([mx, my]) => mx === x && my === y)) {
+        cell.classList.add('miss');
+        continue;
     }
     for (const entry of board.ships) {
         for(const [sx, sy] of entry.cord) {
             if (sx === x && sy === y) {
-                if (entry.ships.hits > 0) {
-                    cell.classList.add('hits');
+                if (entry.ship.hits > 0) {
+                    cell.classList.add('hit');
                 }
                 if (showShips) {
                     cell.classList.add('ship');
@@ -38,8 +34,8 @@ export function updateBoard(board, container, { showShips = false } = {}) {
     } 
   }  
 }
-export function bindAttackEvents(game, enemyBoadE1, onUpdate) {
-    enemyBoadE1.addEventListener('click', () => {
+export function bindAttackEvents(game, enemyBoardEl, onUpdate) {
+    enemyBoardEl.addEventListener('click', (e) => {
         const cell = e.target.closest('.cell');
         if (!cell) {
             return;
