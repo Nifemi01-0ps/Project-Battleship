@@ -9,13 +9,25 @@ export function createGame() {
     function playTurn(x, y) {
         if (currentTurn === 'human') {
             computer.gameBoard.receiveAttack(x, y);
-        } else {
             currentTurn = 'computer';
+        } else {
+            const randomX = Math.floor(Math.random() * 10);
+            const randomY = Math.floor(Math.random() * 10);
+            player.gameBoard.receiveAttack(randomX, randomY);
+            currentTurn = 'human';
         }
+    }
+    function isGameOver() {
+        return (
+            player.gameBoard.allShipSunk() ||
+            computer.gameBoard.allShipSunk()
+        );
     }
     return {
         player,
         computer,
         playTurn,
+        isGameOver,
+        getCurrentTurn: () => currentTurn,
     };
 }
