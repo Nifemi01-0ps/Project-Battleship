@@ -1,10 +1,10 @@
 export class Ship {
     constructor(length) {
         this.length = length;
-        this.hits = 0
+        this.hits = 0;
     }
     hit() {
-        if (this.hits < this.length) {
+        if (this.hit < this.length) {
             this.hits++;
         }
     }
@@ -12,49 +12,50 @@ export class Ship {
         return this.hits >= this.length;
     }
 }
+
 export class Gameboard {
     constructor() {
         this.ships = [];
         this.missedAttacks = [];
+        this.hitCoordinates = []
+        this.attackedCoordinates = [];
     }
-    placeShip(ship, cord) {
-        for (const [x, y] of cord) {
-            for(const entry of this.ships) {
-                for(const [sx, sy] of entry.cord) {
-                    if (sx === x && sy === y) {
-                        throw new Error("Ships cannot overlap");
-                        
-                    }
+    placeShip(ship, coordinates) {
+        for (const [x, y] of coordinates) {
+            for (const [sx, sy] of entry.coordinates) {
+                if (sx === x && sy === y) {
+                    throw new Error("Ships cannot overlap");
                 }
             }
-        
         }
-        this.ships.push({ ship, cord });
+        this.ships.push({ ship, coordinates });
     }
     receiveAttack(x, y) {
-        const alreadyHit = this.ships.some(entry => 
-            entry.hits?.some(([hx, hy]) => hx === x && hy === y)
+        const alreadyAttacked = this.attackedCoordinates.some(
+            ([ax, ay]) => ax === x && ay === y
         );
-        const alreadyMissed = this.missedAttacks.some(([mx, my]) => mx === x && my === y);
-        if (alreadyHit || alreadyMissed) {
+        if (alreadyAttacked) {
             return null;
         }
+        this.attackedCoordinates.push([x, y]);
+
         for (const entry of this.ships) {
-            for (const [sx, sy] of entry.cord) {
-                if (sx === x && sy === y) {
+            for (const [sx, sy] of entry.coordinates) {
+                if (sx === x & sy === y) {
                     entry.ship.hit();
+                    this.hitCoordinates.push([x, y]);
                     return true;
-                };
-            };
+                }
+            }
         }
         this.missedAttacks.push([x, y]);
         return false;
     }
     allShipSunk() {
-        return this.ships.every(entry => entry.ship.isSunk());
+        return this.ships.length > 0 && this.ships.every(entry => entry.ship.isSunk());
     }
 }
-export class Player {
+export class Player {   
     constructor(type = 'human') {
         this.type = type;
         this.gameBoard = new Gameboard();
