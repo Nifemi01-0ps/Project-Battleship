@@ -1,13 +1,29 @@
-import { createGame } from "./gameController";
-import { renderBoard, updateBoard, bindAttackEvents } from "./domController";
+import { createGame } from "./gameController.js";
+import { renderBoard, updateBoard, bindAttackEvents } from "./domController.js";
 const game = createGame();
-const playerBoardE1 = document.querySelector('#player-board');
-const computerBoardE1 = document.querySelector('#computer-board');
-renderBoard(playerBoardE1);
-renderBoard(computerBoardE1);
-function render() {
-    updateBoard(game.player.gameBoard, playerBoardE1, { showShips: true });
-    updateBoard(game.computer.gameBoard, computerBoardE1);
+const playerBoardEl = document.querySelector('#player-board');
+const computerBoardEl = document.querySelector('#computer-board');
+const statusEl = document.querySelector('#status');
+if (!playerBoardEl || !computerBoardEl) {
+    console.error('Board elements not found in DOM');
+    throw new Error('Required board elements are missing');
 }
-bindAttackEvents(game, computerBoardE1, render);
+renderBoard(playerBoardEl);
+renderBoard(computerBoardEl);
+function render() {
+    updateBoard(game.player.gameBoard, playerBoardEl, { showShips: true });
+    updateBoard(game.computer.gameBoard, computerBoardEl);
+    if (statusEl) {
+        if (game.isGameOver()) {
+            const winner = game.getWinner();
+            statusEl.textContent = `Game Over! ${winner === 'human' ? 'You Win! 🎉' : 'Computer Wins! 😞'}`;
+            statusEl.className = 'game-over';
+        } else {
+            const turn = game.getCurrentTurn();
+            statusEl.textContent = turn === 'human' ? 'Your Turn - Click on enemy board to attack!' : "Computer's Turn...";
+            statusEl.className = turn === 'human' ? 'human-turn' : 'computer-turn';
+        }
+    }
+}
+bindAttackEvents(game, computerBoardEl, render);
 render();

@@ -3,21 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script type="module" src="./index.js" defer></script>
     <title>Battleship Game</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./index.js" defer></script>
 </head>
 <body>
-    <h1>Battleship Game</h1>
-    <div>
-        <h2>Your Board</h2>
-        <div id="player-board" class="board"></div>
-    </div>
-    <div>
-        <h2>Computer Board</h2>
-        <div id="computer-board" class="board">
-
+    <div class="container">
+        <h1>🚢 Battleship Game</h1>
+        <div id="status" class="status">Your Turn - Click on enemy board to attack!</div>
+        
+        <div class="boards-container">
+            <div class="board-wrapper">
+                <h2>Your Board</h2>
+                <div id="player-board" class="board"></div>
+            </div>
+            
+            <div class="board-wrapper">
+                <h2>Enemy Board</h2>
+                <div id="computer-board" class="board"></div>
+            </div>
         </div>
     </div>
+    
+    <script type="module" src="index.js"></script>
 </body>
 </html>

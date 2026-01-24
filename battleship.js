@@ -4,7 +4,7 @@ export class Ship {
         this.hits = 0;
     }
     hit() {
-        if (this.hit < this.length) {
+        if (this.hits < this.length) {
             this.hits++;
         }
     }
@@ -22,9 +22,11 @@ export class Gameboard {
     }
     placeShip(ship, coordinates) {
         for (const [x, y] of coordinates) {
-            for (const [sx, sy] of entry.coordinates) {
-                if (sx === x && sy === y) {
+            for (const entry of this.ships) {
+                for (const [sx, sy] of entry.coordinates) {
+                 if (sx === x && sy === y) {
                     throw new Error("Ships cannot overlap");
+                 }   
                 }
             }
         }
